@@ -5,10 +5,10 @@ import { profile } from '../data/site';
 const isHome = Astro.url.pathname === '/';
 const base = isHome ? '' : '/';
 const nav = [
-  { label: 'Work', href: `${base}#work` },
-  { label: 'Notes', href: `${base}#notes` },
   { label: 'About', href: `${base}#about` },
-  { label: 'Contact', href: `${base}#contact` },
+  { label: 'Projects', href: `${base}#projects` },
+  { label: 'Experience', href: `${base}#experience` },
+  { label: 'Contact', href: '#contact' },
 ];
 ---
 
@@ -16,35 +16,26 @@ const nav = [
   <div class="shell header-inner">
     <a class="brand" href="/" aria-label={`${profile.name}, home`}>
       <span class="brand-mark" aria-hidden="true">{profile.initials}</span>
-      <span class="brand-name">{profile.name}</span>
     </a>
 
     <nav class="site-nav" aria-label="Main">
       {nav.map((item) => <a href={item.href}>{item.label}</a>)}
     </nav>
 
-    <div class="header-actions">
-      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch colour theme">
-        <Icon name="moon" size={17} class="icon-moon" />
-        <Icon name="sun" size={17} class="icon-sun" />
-      </button>
-      {profile.resume && (
-        <a class="btn btn-small btn-primary" href={profile.resume} target="_blank" rel="noopener noreferrer">
-          Résumé <Icon name="download" size={15} />
-        </a>
-      )}
-    </div>
+    <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch colour theme">
+      <Icon name="moon" size={17} class="icon-moon" />
+      <Icon name="sun" size={17} class="icon-sun" />
+    </button>
   </div>
 </header>
 
 <script>
   const header = document.querySelector<HTMLElement>('[data-header]');
-  const onScroll = () => header?.classList.toggle('is-scrolled', window.scrollY > 12);
+  const onScroll = () => header?.classList.toggle('is-scrolled', window.scrollY > 40);
   onScroll();
   window.addEventListener('scroll', onScroll, { passive: true });
 
-  const toggle = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
-  toggle?.addEventListener('click', () => {
+  document.querySelector<HTMLButtonElement>('[data-theme-toggle]')?.addEventListener('click', () => {
     const root = document.documentElement;
     const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
     root.dataset.theme = next;

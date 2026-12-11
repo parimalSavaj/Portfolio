@@ -42,6 +42,9 @@ export const seo = {
 };
 
 export const hero = {
+  greeting: 'Hello!',
+  intro: "I'm",
+  title: 'AI Product Engineer · Backend & AI systems',
   eyebrow: profile.availability,
   lead: 'I build the backend',
   middle: 'that AI products',
@@ -351,6 +354,37 @@ export const contact = {
   body: 'I am open to backend and AI backend roles. The fastest way to reach me is email.',
   /** Shown while profile.email is empty. */
   bodyNoEmail: 'I am open to backend and AI backend roles. Find my code and contact details on GitHub.',
+};
+
+/** Fitzgerald-style About section. */
+export const about = {
+  paragraphs: [
+    'I am an AI Product Engineer at Avesta Technology, with 2+ years of experience including my internship. I was the first backend developer on MetricSense and built most of its backend: APIs, in-house auth, integrations, background pipelines on AWS, and analytics on ClickHouse.',
+    'Now I work on the AI side of the products: LLM analysis with schema-checked output, a model and prompt evaluation feature, an MCP server for Claude Code, and context and memory management for AI workflows. Outside work, I am learning RAG by building Ekam from scratch.',
+  ],
+  skillGroups: [
+    { label: 'Backend', items: ['Node.js', 'TypeScript', 'Express', 'REST APIs', 'JWT & OAuth', 'Jest'] },
+    { label: 'Data', items: ['PostgreSQL', 'ClickHouse', 'Redis', 'Raw SQL'] },
+    { label: 'Cloud', items: ['AWS Lambda', 'SQS', 'Step Functions', 'EventBridge', 'S3', 'EC2', 'Docker'] },
+    { label: 'AI', items: ['Vercel AI SDK', 'OpenAI', 'Anthropic', 'OpenRouter', 'MCP'] },
+  ],
+};
+
+/**
+ * Fitzgerald-style experience. The Notion notes do not say which work happened
+ * in which role, so the bullets cover the whole time at the company.
+ */
+export const experience = {
+  company: 'Avesta Technology',
+  roles: journey.roles,
+  bullets: [
+    'Built the MetricSense backend from scratch as its first backend developer, in Node.js, TypeScript and Express.',
+    'Built login and permissions in-house: JWT with refresh-token rotation, Google OAuth, and role-based access per organization.',
+    'Built the Google Play Store sync, CSV imports and the Ingest API, with background processing on SQS, Lambda and Step Functions.',
+    'Designed the PostgreSQL and ClickHouse schemas, and fixed duplicate records and slow dashboard queries.',
+    'Built LLM analysis with user-defined prompts and multi-provider keys, an evaluation feature, and an MCP server.',
+    'On Efficia, helped migrate the AI layer from LangChain to the Vercel AI SDK, then worked on context and memory management.',
+  ],
 };
 
 export const footer = {

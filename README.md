@@ -2,8 +2,14 @@
 
 Personal portfolio of Parimal Savaj, AI Product Engineer. Built with [Astro](https://astro.build) as a static site.
 
-The colour palette and font pairing (Newsreader + Instrument Sans) are inspired by
-[LatentFolio](https://github.com/Dharani-Eswaramurthi/latentfolio) (MIT). The code is original.
+- Layout follows [devportfolio by Ryan Fitzgerald](https://github.com/RyanFitzgerald/devportfolio) (MIT):
+  Hero, About, Projects, Experience.
+- Colour palette and footer are inspired by [LatentFolio](https://github.com/Dharani-Eswaramurthi/latentfolio) (MIT).
+- Headings use [Doto](https://fonts.google.com/specimen/Doto), a free dot-matrix font (OFL) in the
+  style of the Nothing phone UI. Body text uses Instrument Sans, labels use JetBrains Mono.
+- The code is original.
+
+The earlier LatentFolio-style design is saved on the `design/latentfolio` branch.
 
 ## Run it
 
@@ -24,7 +30,6 @@ npm run preview   # serve the built site
 | Colours, fonts, layout | `src/styles/global.css` |
 | Home page | `src/pages/index.astro` |
 | Case-study pages (`/work/metricsense`, `/work/efficia`, `/work/ekam`) | `src/pages/work/[slug].astro` |
-| Hero pipeline console | `src/components/PipelineConsole.astro` |
 | Project illustrations | `src/components/ProjectVisual.astro` |
 | MetricSense architecture diagram | `src/components/ArchitectureDiagram.astro` |
 | Header, footer | `src/components/Header.astro`, `src/components/Footer.astro` |

@@ -3,7 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Icon from '../../components/Icon.astro';
 import ProjectVisual from '../../components/ProjectVisual.astro';
 import ArchitectureDiagram from '../../components/ArchitectureDiagram.astro';
-import { caseStudies, type CaseStudy } from '../../data/site';
+import { caseStudies, incidents, type CaseStudy } from '../../data/site';
 
 export function getStaticPaths() {
   return caseStudies.map((project, i) => ({
@@ -96,6 +96,29 @@ const sectionNo = () => String(++n).padStart(2, '0');
               ))}
             </tbody>
           </table>
+        </div>
+      </section>
+    )}
+
+    {project.slug === 'metricsense' && (
+      <section class="cs-section" data-reveal>
+        <header><span class="kicker">{sectionNo()}</span><h2>Production notes</h2></header>
+        <div class="cs-body notes-grid">
+          {incidents.map((note, i) => (
+            <article class:list={['note-card', `accent-${note.accent}`]}>
+              <div class="note-top">
+                <span>Note {String(i + 1).padStart(2, '0')}</span>
+                <span>resolved</span>
+              </div>
+              <h3>{note.title}</h3>
+              <dl>
+                <div><dt class="label">Symptom</dt><dd>{note.symptom}</dd></div>
+                <div><dt class="label">Cause</dt><dd>{note.cause}</dd></div>
+                <div><dt class="label">Fix</dt><dd class="fix">{note.fix}</dd></div>
+              </dl>
+              <div class="chips">{note.tags.map((tag) => <span class="chip chip-mono">{tag}</span>)}</div>
+            </article>
+          ))}
         </div>
       </section>
     )}

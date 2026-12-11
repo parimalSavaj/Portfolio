@@ -4,16 +4,16 @@
    Ryan Fitzgerald's devportfolio (MIT). Code is original.
    ========================================================================== */
 :root {
-  --paper: #f5f0e8;
-  --paper-deep: #ebe3d7;
-  --paper-light: #fffdf8;
-  --ink: #16151b;
-  --ink-soft: #2a2830;
-  --muted: #6f6865;
-  --line: rgba(22, 21, 27, 0.13);
-  --line-strong: rgba(22, 21, 27, 0.26);
-  --inverse: #16151b;
-  --inverse-ink: #fffdf8;
+  --paper: #f2f2f0;
+  --paper-deep: #e7e7e4;
+  --paper-light: #fbfbfa;
+  --ink: #121212;
+  --ink-soft: #2b2b2b;
+  --muted: #6b6b6b;
+  --line: rgba(18, 18, 18, 0.12);
+  --line-strong: rgba(18, 18, 18, 0.24);
+  --inverse: #121212;
+  --inverse-ink: #fbfbfa;
 
   --violet: #7157ff;
   --teal: #1fa892;
@@ -30,7 +30,7 @@
   --radius-sm: 14px;
   --shadow: 0 24px 70px rgba(38, 26, 23, 0.1);
   --shadow-sm: 0 8px 24px rgba(38, 26, 23, 0.07);
-  --shell: min(1200px, calc(100vw - 48px));
+  --shell: min(1480px, calc(100vw - clamp(32px, 8vw, 144px)));
 
   --font-sans: 'Instrument Sans Variable', 'Segoe UI', system-ui, sans-serif;
   --font-serif: 'Newsreader Variable', Georgia, 'Times New Roman', serif;
@@ -42,16 +42,16 @@
 }
 
 :root[data-theme='dark'] {
-  --paper: #111016;
-  --paper-deep: #19171f;
-  --paper-light: #211f29;
-  --ink: #f3eee6;
-  --ink-soft: #ddd6cc;
-  --muted: #a9a19b;
-  --line: rgba(243, 238, 230, 0.13);
-  --line-strong: rgba(243, 238, 230, 0.28);
-  --inverse: #f3eee6;
-  --inverse-ink: #16151b;
+  --paper: #0d0d0d;
+  --paper-deep: #161616;
+  --paper-light: #1c1c1c;
+  --ink: #f2f2f0;
+  --ink-soft: #d6d6d3;
+  --muted: #9a9a97;
+  --line: rgba(242, 242, 240, 0.12);
+  --line-strong: rgba(242, 242, 240, 0.26);
+  --inverse: #f2f2f0;
+  --inverse-ink: #121212;
 
   --violet: #9481ff;
   --teal: #4fd1bb;
@@ -87,8 +87,7 @@ body {
   min-width: 320px;
   color: var(--ink);
   background:
-    radial-gradient(circle at 8% 12%, color-mix(in srgb, var(--violet) 10%, transparent), transparent 26rem),
-    radial-gradient(circle at 94% 48%, color-mix(in srgb, var(--orange) 7%, transparent), transparent 30rem),
+    radial-gradient(circle at 0% 0%, color-mix(in srgb, var(--violet) 6%, transparent), transparent 32rem),
     var(--paper);
   font-family: var(--font-sans);
   font-size: 16px;
@@ -288,7 +287,7 @@ h1 em, h2 em { font-family: var(--font-sans); font-style: normal; color: var(--v
   inset: 0;
   z-index: -1;
   background:
-    radial-gradient(ellipse 760px 900px at 0% 0%, color-mix(in srgb, var(--violet) 24%, transparent), transparent 70%),
+    radial-gradient(ellipse 760px 900px at 0% 0%, color-mix(in srgb, var(--violet) 14%, transparent), transparent 70%),
     radial-gradient(circle, var(--line-strong) 1.3px, transparent 1.6px) 0 0 / 22px 22px;
   -webkit-mask-image: radial-gradient(120% 100% at 0% 0%, #000 35%, transparent 85%);
   mask-image: radial-gradient(120% 100% at 0% 0%, #000 35%, transparent 85%);

@@ -1,0 +1,148 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Icon from '../../components/Icon.astro';
+import ProjectVisual from '../../components/ProjectVisual.astro';
+import ArchitectureDiagram from '../../components/ArchitectureDiagram.astro';
+import { caseStudies, type CaseStudy } from '../../data/site';
+
+export function getStaticPaths() {
+  return caseStudies.map((project, i) => ({
+    params: { slug: project.slug },
+    props: { project, next: caseStudies[(i + 1) % caseStudies.length] },
+  }));
+}
+
+interface Props {
+  project: CaseStudy;
+  next: CaseStudy;
+}
+
+const { project, next } = Astro.props;
+let n = 0;
+const sectionNo = () => String(++n).padStart(2, '0');
+---
+
+<BaseLayout title={`${project.name} · Case study · Parimal Savaj`} description={`${project.tagline} ${project.summary}`}>
+  <div class:list={['shell', `accent-${project.accent}`]}>
+    <section class="cs-hero" aria-labelledby="cs-title">
+      <a class="back-link" href="/#work"><Icon name="arrow-left" size={16} /> All work</a>
+      <span class="kicker">Case study {project.index} · {project.kind}</span>
+      <h1 id="cs-title">{project.name}<em>{project.tagline}</em></h1>
+      <p class="cs-lead">{project.summary}</p>
+
+      <dl class="cs-meta">
+        <div><dt class="label">Context</dt><dd>{project.period}</dd></div>
+        <div><dt class="label">Role</dt><dd>{project.role}</dd></div>
+        <div><dt class="label">Status</dt><dd>{project.status}</dd></div>
+        <div>
+          <dt class="label">Link</dt>
+          <dd>
+            {project.link ? (
+              <a href={project.link.href} target="_blank" rel="noopener noreferrer">{project.link.label} <Icon name="arrow-up-right" size={14} /></a>
+            ) : '—'}
+          </dd>
+        </div>
+      </dl>
+    </section>
+
+    <div class="cs-banner" data-reveal>
+      <ProjectVisual type={project.visual} />
+    </div>
+
+    <section class="cs-section" data-reveal>
+      <header><span class="kicker">{sectionNo()}</span><h2>The problem</h2></header>
+      <div class="cs-body"><p>{project.problem}</p></div>
+    </section>
+
+    <section class="cs-section" data-reveal>
+      <header><span class="kicker">{sectionNo()}</span><h2>What I built</h2></header>
+      <div class="cs-body">
+        <ol class="cs-list">{project.contribution.map((item) => <li>{item}</li>)}</ol>
+      </div>
+    </section>
+
+    {project.slug === 'metricsense' && (
+      <section class="cs-section" data-reveal>
+        <header><span class="kicker">{sectionNo()}</span><h2>Architecture</h2></header>
+        <div class="cs-body"><ArchitectureDiagram /></div>
+      </section>
+    )}
+
+    {project.decisions && (
+      <section class="cs-section" data-reveal>
+        <header><span class="kicker">{sectionNo()}</span><h2>Key decisions</h2></header>
+        <div class="cs-body decision-grid">
+          {project.decisions.map((d) => (
+            <article class="decision">
+              <h3>{d.title}</h3>
+              <dl>
+                <div><dt class="label">Choice</dt><dd>{d.choice}</dd></div>
+                <div><dt class="label">Why</dt><dd>{d.why}</dd></div>
+              </dl>
+            </article>
+          ))}
+        </div>
+      </section>
+    )}
+
+    {project.reliability && (
+      <section class="cs-section" data-reveal>
+        <header><span class="kicker">{sectionNo()}</span><h2>When things fail</h2></header>
+        <div class="cs-body">
+          <table class="rel-table">
+            <tbody>
+              {project.reliability.map((r) => (
+                <tr><th scope="row">{r.scenario}</th><td>{r.handling}</td></tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    )}
+
+    {project.built && (
+      <section class="cs-section" data-reveal>
+        <header><span class="kicker">{sectionNo()}</span><h2>Built vs planned</h2></header>
+        <div class="cs-body built-grid">
+          <div class="built-card">
+            <h3>Built</h3>
+            <ul class="check-list">
+              {project.built.map((item) => <li><Icon name="check" size={16} />{item}</li>)}
+            </ul>
+          </div>
+          {project.planned && (
+            <div class="planned-card">
+              <h3>Planned</h3>
+              <div class="phases">
+                {project.planned.map((phase) => (
+                  <div class="phase">
+                    <span class="label">{phase.phase}</span>
+                    <div class="chips">{phase.items.map((item) => <span class="chip">{item}</span>)}</div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+        </div>
+      </section>
+    )}
+
+    <section class="cs-section" data-reveal>
+      <header><span class="kicker">{sectionNo()}</span><h2>Stack & scope</h2></header>
+      <div class="cs-body" style="display:grid;gap:22px">
+        <div class="chips">{project.stack.map((item) => <span class="chip">{item}</span>)}</div>
+        {project.scopeNote && (
+          <p class="scope-note"><Icon name="alert" size={18} /><span>{project.scopeNote}</span></p>
+        )}
+      </div>
+    </section>
+
+    <a class:list={['next-project', `accent-${next.accent}`]} href={`/work/${next.slug}`}>
+      <div>
+        <span class="label">Next case study</span>
+        <strong>{next.name}</strong>
+      </div>
+      <span class="arrow" aria-hidden="true"><Icon name="arrow-right" size={22} /></span>
+    </a>
+  </div>
+</BaseLayout>

@@ -1,0 +1,245 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import PipelineConsole from '../components/PipelineConsole.astro';
+import ProjectVisual from '../components/ProjectVisual.astro';
+import {
+  profile,
+  hero,
+  facts,
+  caseStudies,
+  incidents,
+  expertise,
+  journey,
+  now,
+  contact,
+} from '../data/site';
+---
+
+<BaseLayout>
+  <!-- Hero -->
+  <section class="hero shell" aria-labelledby="hero-title">
+    <div class="hero-head">
+      <div class="eyebrow-row">
+        <span class="status-pill"><span class="status-dot" aria-hidden="true"></span>{hero.eyebrow}</span>
+        {profile.location && <span class="hero-location">{profile.location}</span>}
+      </div>
+
+      <h1 id="hero-title">
+        {hero.lead}<br />
+        <span class="muted">{hero.middle}</span> <em>{hero.accent}</em>
+      </h1>
+
+      <div class="stamp" aria-hidden="true">
+        <svg viewBox="0 0 100 100">
+          <defs><path id="stamp-path" d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0" /></defs>
+          <text><textPath href="#stamp-path">BACKEND · AI SYSTEMS · NODE.JS · AWS · </textPath></text>
+        </svg>
+        <span>{profile.initials}</span>
+      </div>
+    </div>
+
+    <div class="hero-copy">
+      <p class="hero-summary">{hero.summary}</p>
+
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#work">See the work <Icon name="arrow-right" size={17} /></a>
+        {profile.resume ? (
+          <a class="btn btn-ghost" href={profile.resume} target="_blank" rel="noopener noreferrer">Résumé <Icon name="download" size={17} /></a>
+        ) : (
+          <a class="btn btn-ghost" href="https://github.com/parimalSavaj" target="_blank" rel="noopener noreferrer">GitHub <Icon name="github" size={17} /></a>
+        )}
+      </div>
+
+      <div class="hero-meta">
+        <span><strong>{profile.role}</strong> at {profile.company}</span>
+        <span>{profile.experienceLine}</span>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <PipelineConsole />
+    </div>
+  </section>
+
+  <!-- Facts strip -->
+  <section class="facts" aria-label="Highlights">
+    <div class="facts-track">
+      {[false, true].map((clone) => (
+        <div class="facts-group" aria-hidden={clone ? 'true' : undefined}>
+          {facts.map((fact) => <span class="fact">{fact}</span>)}
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- Work -->
+  <section class="section shell" id="work" aria-labelledby="work-title">
+    <div class="section-intro" data-reveal>
+      <div>
+        <span class="kicker">01 / Selected work</span>
+        <h2 id="work-title">Systems I built,<br /><em>and why.</em></h2>
+      </div>
+      <p>Two products running in production at Avesta Technology, and one side project I am building to learn RAG. Each page covers the problem, what I built, the decisions behind it, and what I did not do.</p>
+    </div>
+
+    <div class="work-list">
+      {caseStudies.map((project) => (
+        <article class:list={['work-card', `accent-${project.accent}`]} data-reveal>
+          <a class="stretched" href={`/work/${project.slug}`} aria-label={`Read the ${project.name} case study`}></a>
+          <div class="work-copy">
+            <div class="work-meta">
+              <span class="index">{project.index}</span>
+              <span>{project.kind}</span>
+              <span>·</span>
+              <span class:list={['status', { 'is-wip': project.status === 'In development' }]}>{project.status}</span>
+            </div>
+            <h3>{project.name}<span>{project.tagline}</span></h3>
+            <p>{project.summary}</p>
+            <div class="chips">
+              {project.stack.slice(0, 5).map((item) => <span class="chip">{item}</span>)}
+            </div>
+            <div class="work-outcome">
+              <small class="label">Outcome</small>
+              <strong>{project.outcome}</strong>
+            </div>
+            <span class="work-link">Read the case study <Icon name="arrow-up-right" size={18} /></span>
+          </div>
+          <ProjectVisual type={project.visual} />
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <!-- Production notes -->
+  <section class="section shell" id="notes" aria-labelledby="notes-title">
+    <div class="section-intro" data-reveal>
+      <div>
+        <span class="kicker">02 / Production notes</span>
+        <h2 id="notes-title">Things that broke,<br /><em>and the fix.</em></h2>
+      </div>
+      <p>Short postmortems from MetricSense. Each one is a real problem: what we saw, why it happened, and what I changed.</p>
+    </div>
+
+    <div class="notes-grid">
+      {incidents.map((note, i) => (
+        <article class:list={['note-card', `accent-${note.accent}`]} data-reveal>
+          <div class="note-top">
+            <span>Note {String(i + 1).padStart(2, '0')}</span>
+            <span>resolved</span>
+          </div>
+          <h3>{note.title}</h3>
+          <dl>
+            <div><dt class="label">Symptom</dt><dd>{note.symptom}</dd></div>
+            <div><dt class="label">Cause</dt><dd>{note.cause}</dd></div>
+            <div><dt class="label">Fix</dt><dd class="fix">{note.fix}</dd></div>
+          </dl>
+          <div class="chips">{note.tags.map((tag) => <span class="chip chip-mono">{tag}</span>)}</div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <!-- Expertise -->
+  <section class="section shell" aria-labelledby="skills-title">
+    <div class="section-intro" data-reveal>
+      <div>
+        <span class="kicker">03 / What I work on</span>
+        <h2 id="skills-title">From the API<br /><em>to the model call.</em></h2>
+      </div>
+      <p>Most of my work sits between the user’s request and the database, and more and more of it runs through an LLM.</p>
+    </div>
+
+    <div class="expertise-grid">
+      {expertise.map((item) => (
+        <article class:list={['exp-card', `accent-${item.accent}`]} data-reveal>
+          <div class="exp-top">
+            <span class="exp-num">{item.number}</span>
+            <span class="exp-glyph" aria-hidden="true"><i></i><i></i><i></i></span>
+          </div>
+          <h3>{item.title}</h3>
+          <p>{item.description}</p>
+          <div class="chips">{item.tools.map((tool) => <span class="chip">{tool}</span>)}</div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <!-- Journey -->
+  <section class="section journey" id="about" aria-labelledby="journey-title">
+    <div class="shell journey-grid">
+      <div class="journey-heading" data-reveal>
+        <span class="kicker">04 / Journey</span>
+        <h2 id="journey-title">Intern to<br /><em>AI Product Engineer.</em></h2>
+        <p>{journey.intro}</p>
+        <div class="now">
+          <span class="label">{now.label}</span>
+          <span>{now.text}</span>
+        </div>
+      </div>
+
+      <div class="company-card" data-reveal>
+        <div class="company-head">
+          <h3>{journey.company}</h3>
+          <span>{profile.experienceLine}</span>
+        </div>
+        <ol class="ladder">
+          {journey.roles.map((role) => (
+            <li class:list={['rung', { 'is-current': role.current }]}>
+              <span class="rung-dot" aria-hidden="true"></span>
+              <div>
+                <div class="rung-top">
+                  <strong>{role.title}</strong>
+                  <span>{role.dates}</span>
+                </div>
+                <p>{role.note}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="contact shell" id="contact" aria-labelledby="contact-title" data-reveal>
+    <div class="contact-orbs" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="contact-copy">
+      <span class="kicker">05 / {contact.kicker}</span>
+      <h2 id="contact-title">{contact.title}<br /><em>{contact.accent}</em></h2>
+      <p>{profile.email ? contact.body : contact.bodyNoEmail}</p>
+      <div class="contact-actions">
+        {profile.email && (
+          <>
+            <a class="btn btn-light" href={`mailto:${profile.email}`}>Email me <Icon name="mail" size={17} /></a>
+            <button class="btn btn-outline-light copy-email" type="button" data-copy-email={profile.email}>
+              <span data-copy-label aria-live="polite">{profile.email}</span>
+              <small>copy</small>
+            </button>
+          </>
+        )}
+        <a class="btn btn-outline-light" href="https://github.com/parimalSavaj" target="_blank" rel="noopener noreferrer">
+          GitHub <Icon name="arrow-up-right" size={16} />
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    document.querySelectorAll<HTMLButtonElement>('[data-copy-email]').forEach((button) => {
+      button.addEventListener('click', async () => {
+        const email = button.dataset.copyEmail;
+        const label = button.querySelector<HTMLElement>('[data-copy-label]');
+        if (!email || !label) return;
+        try {
+          await navigator.clipboard.writeText(email);
+          const previous = label.textContent;
+          label.textContent = 'Copied';
+          setTimeout(() => (label.textContent = previous), 1600);
+        } catch {
+          window.location.href = `mailto:${email}`;
+        }
+      });
+    });
+  </script>
+</BaseLayout>

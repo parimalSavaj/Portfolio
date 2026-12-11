@@ -1,0 +1,58 @@
+---
+/**
+ * High-level MetricSense architecture, drawn from the Notion notes.
+ * Kept at the level of public building blocks: no internal names or numbers.
+ */
+const columns = [
+  {
+    label: 'Sources',
+    boxes: [
+      { title: 'Google Play Store', sub: 'OAuth · scheduled sync' },
+      { title: 'CSV import', sub: 'S3 presigned upload' },
+      { title: 'Ingest API', sub: 'token · WhatsApp option' },
+    ],
+  },
+  {
+    label: 'API',
+    boxes: [
+      { title: 'Express API on EC2', sub: 'Node.js · TypeScript · Docker', accent: true },
+      { title: 'Auth & RBAC', sub: 'JWT · refresh rotation' },
+      { title: 'MCP server', sub: 'for Claude Code' },
+    ],
+  },
+  {
+    label: 'Background',
+    boxes: [
+      { title: 'SQS', sub: 'queue + dead-letter queue' },
+      { title: 'Lambda', sub: 'ingestion · analysis', accent: true },
+      { title: 'Step Functions', sub: 'long analysis in steps' },
+      { title: 'EventBridge', sub: 'scheduled syncs' },
+    ],
+  },
+  {
+    label: 'Data & AI',
+    boxes: [
+      { title: 'LLM providers', sub: 'Vercel AI SDK · user keys', accent: true },
+      { title: 'PostgreSQL', sub: 'app data · raw SQL' },
+      { title: 'ClickHouse', sub: 'analytics · views' },
+    ],
+  },
+];
+---
+
+<div>
+  <div class="arch" role="img" aria-label="MetricSense architecture: data sources feed an Express API on EC2, which hands work to SQS, Lambda and Step Functions. Workers call LLM providers and write to PostgreSQL and ClickHouse.">
+    {columns.map((col) => (
+      <div class="arch-col">
+        <span class="label">{col.label}</span>
+        {col.boxes.map((box) => (
+          <div class:list={['arch-box', { 'is-accent': box.accent }]}>
+            <strong>{box.title}</strong>
+            <small>{box.sub}</small>
+          </div>
+        ))}
+      </div>
+    ))}
+  </div>
+  <p class="arch-caption">Ingestion and analysis are separate workflows. Data is stored first, then analysed in its own job.</p>
+</div>

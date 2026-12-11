@@ -1,0 +1,44 @@
+---
+import Icon from './Icon.astro';
+import { profile, socialLinks, footer } from '../data/site';
+
+const year = new Date().getFullYear();
+const links = [
+  ...socialLinks,
+  ...(profile.email ? [{ label: 'Email', href: `mailto:${profile.email}` }] : []),
+  ...(profile.resume ? [{ label: 'Résumé', href: profile.resume }] : []),
+];
+---
+
+<footer class="site-footer">
+  <div class="footer-glow" aria-hidden="true"></div>
+  <div class="shell footer-main">
+    <div class="footer-brand-block">
+      <a class="footer-brand" href="/">
+        {footer.brandLead} <span aria-hidden="true">×</span><span class="sr-only">and</span> {footer.brandTail}
+      </a>
+      <p>{footer.tagline[0]}<br />{footer.tagline[1]}</p>
+    </div>
+
+    <div class="footer-links">
+      <span class="label">Find me online</span>
+      {links.map((link) => {
+        const external = link.href.startsWith('http');
+        return (
+          <a href={link.href} target={external ? '_blank' : undefined} rel={external ? 'noopener noreferrer' : undefined}>
+            {link.label}
+            <Icon name="arrow-up-right" size={15} />
+          </a>
+        );
+      })}
+    </div>
+  </div>
+
+  <div class="shell footer-bottom">
+    <span>© {year} {profile.name}</span>
+    <a href="https://github.com/Dharani-Eswaramurthi/latentfolio" target="_blank" rel="noopener noreferrer">
+      Design inspired by LatentFolio
+    </a>
+    <a href="#top">Back to top ↑</a>
+  </div>
+</footer>

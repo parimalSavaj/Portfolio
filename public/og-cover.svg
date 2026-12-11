@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <radialGradient id="g1" cx="0.12" cy="0.15" r="0.5">
+      <stop offset="0" stop-color="#7157ff" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#7157ff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="g2" cx="0.92" cy="0.85" r="0.45">
+      <stop offset="0" stop-color="#f2603f" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#f2603f" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="630" fill="#f5f0e8"/>
+  <rect width="1200" height="630" fill="url(#g1)"/>
+  <rect width="1200" height="630" fill="url(#g2)"/>
+  <text x="80" y="118" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="22" letter-spacing="3" fill="#6f6865">PARIMAL SAVAJ · AI PRODUCT ENGINEER</text>
+  <text x="76" y="270" font-family="Newsreader, Georgia, serif" font-size="104" fill="#16151b" letter-spacing="-3">I build the backend</text>
+  <text x="76" y="384" font-family="Newsreader, Georgia, serif" font-size="104" fill="#6f6865" letter-spacing="-3">that AI products</text>
+  <text x="76" y="498" font-family="Newsreader, Georgia, serif" font-style="italic" font-size="104" fill="#7157ff" letter-spacing="-3">run on.</text>
+  <g font-family="'Instrument Sans', system-ui, sans-serif" font-size="22" fill="#2a2830">
+    <text x="80" y="574">Node.js · TypeScript · AWS · PostgreSQL · ClickHouse · LLM pipelines</text>
+  </g>
+  <circle cx="1080" cy="120" r="46" fill="#7157ff"/>
+  <text x="1080" y="135" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="38" fill="#fffdf8">PS</text>
+</svg>

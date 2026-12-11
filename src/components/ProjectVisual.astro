@@ -1,0 +1,77 @@
+---
+/**
+ * Decorative mini-illustrations for each project card. They show the shape of
+ * the system, with no invented numbers.
+ */
+interface Props {
+  type: 'metricsense' | 'efficia' | 'ekam';
+}
+const { type } = Astro.props;
+const bars = [38, 62, 48, 80, 56, 92, 70, 84, 60, 96];
+---
+
+{type === 'metricsense' && (
+  <div class="viz viz-ms" aria-hidden="true">
+    <div class="ms-sources">
+      <span class="label">Sources</span>
+      <div class="viz-card ms-source"><b>PS</b> App reviews</div>
+      <div class="viz-card ms-source"><b>AI</b> Agent chats</div>
+      <div class="viz-card ms-source"><b>TK</b> Tickets</div>
+      <div class="viz-card ms-source"><b>CSV</b> Surveys</div>
+    </div>
+    <div class="viz-card ms-dash">
+      <div class="viz-head"><span>insights / dashboard</span><i></i></div>
+      <div class="ms-bars">
+        {bars.map((h) => <i style={`height:${h}%`}></i>)}
+      </div>
+      <div class="ms-insights">
+        <div class="ms-insight"><span>Sentiment</span><span>by week</span></div>
+        <div class="ms-insight"><span>Top complaint topics</span><span>custom prompt</span></div>
+        <div class="ms-insight"><span>Chatbot performance</span><span>per source</span></div>
+      </div>
+    </div>
+  </div>
+)}
+
+{type === 'efficia' && (
+  <div class="viz viz-ef" aria-hidden="true">
+    <div class="viz-card">
+      <div class="viz-head"><span>context window</span><i></i></div>
+      <div class="ef-window">
+        <div class="ef-msg is-summary">✦ Summary of earlier conversation</div>
+        <div class="ef-msg w70"></div>
+        <div class="ef-msg w55"></div>
+        <div class="ef-msg w85"></div>
+        <div class="ef-msg is-new w40"></div>
+      </div>
+    </div>
+    <div class="viz-card ef-budget">
+      <div><span>token budget</span><span>fits the model</span></div>
+      <span class="bar"><i></i></span>
+    </div>
+    <div class="ef-memory">
+      <span class="chip">long-term memory</span>
+      <span class="chip">trimmed tool output</span>
+      <span class="chip">Redis</span>
+    </div>
+  </div>
+)}
+
+{type === 'ekam' && (
+  <div class="viz viz-ek" aria-hidden="true">
+    <div class="viz-card">
+      <div class="viz-head"><span>ekam / workspace</span><i></i></div>
+      <ul class="ek-tree">
+        <li><b>▾ Acme Support</b></li>
+        <li class="l1">▾ Knowledge base · Product docs</li>
+        <li class="l2"><span class="ek-file">PDF</span> onboarding-guide.pdf</li>
+        <li class="l2"><span class="ek-file">WEB</span> help.acme.com/billing</li>
+        <li class="l2"><span class="ek-file">TXT</span> release-notes.txt</li>
+      </ul>
+    </div>
+    <div class="ek-planned">
+      <span>Chunk → embed → retrieve → cite</span>
+      <span>planned</span>
+    </div>
+  </div>
+)}

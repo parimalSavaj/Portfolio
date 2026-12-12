@@ -9,8 +9,6 @@ Personal portfolio of Parimal Savaj, AI Product Engineer. Built with [Astro](htt
   style of the Nothing phone UI. Body text uses Instrument Sans, labels use JetBrains Mono.
 - The code is original.
 
-The earlier LatentFolio-style design is saved on the `design/latentfolio` branch.
-
 ## Run it
 
 Requires Node.js 22.23.4 or later.

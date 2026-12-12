@@ -15,5 +15,7 @@ npm-debug.log*
 
 # OS / editor
 .DS_Store
+# Kiro editor settings (mcp.json can hold connection strings and keys)
+.kiro/
 .vscode/*
 !.vscode/extensions.json

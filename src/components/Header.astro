@@ -3,12 +3,13 @@ import Icon from './Icon.astro';
 import { profile } from '../data/site';
 
 const isHome = Astro.url.pathname === '/';
+const isWork = Astro.url.pathname.startsWith('/work/');
 const base = isHome ? '' : '/';
 const nav = [
   { label: 'About', href: `${base}#about` },
-  { label: 'Projects', href: `${base}#projects` },
+  { label: 'Projects', href: `${base}#projects`, active: isWork },
   { label: 'Experience', href: `${base}#experience` },
-  { label: 'Contact', href: '#contact' },
+  { label: 'Contact', href: `${base}#contact` },
 ];
 ---
 
@@ -19,14 +20,47 @@ const nav = [
     </a>
 
     <nav class="site-nav" aria-label="Main">
-      {nav.map((item) => <a href={item.href}>{item.label}</a>)}
+      {nav.map((item) => (
+        <a href={item.href} aria-current={item.active ? 'page' : undefined}>{item.label}</a>
+      ))}
     </nav>
 
-    <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch colour theme">
-      <Icon name="moon" size={17} class="icon-moon" />
-      <Icon name="sun" size={17} class="icon-sun" />
-    </button>
+    <div class="header-actions">
+      <button
+        class="icon-btn theme-toggle"
+        type="button"
+        data-theme-toggle
+        aria-label="Switch colour theme"
+        aria-pressed="false"
+      >
+        <Icon name="moon" size={18} class="icon-moon" />
+        <Icon name="sun" size={18} class="icon-sun" />
+      </button>
+
+      <button
+        class="icon-btn menu-toggle"
+        type="button"
+        data-menu-toggle
+        aria-label="Open navigation menu"
+        aria-expanded="false"
+        aria-controls="mobile-nav"
+      >
+        <Icon name="menu" size={19} class="icon-menu" />
+        <Icon name="close" size={19} class="icon-close" />
+      </button>
+    </div>
   </div>
+
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile" hidden>
+    <div class="shell mobile-nav-list">
+      {nav.map((item) => (
+        <a href={item.href} data-mobile-link aria-current={item.active ? 'page' : undefined}>
+          <span>{item.label}</span>
+          <Icon name="arrow-right" size={16} />
+        </a>
+      ))}
+    </div>
+  </nav>
 </header>
 
 <script>
@@ -35,14 +69,51 @@ const nav = [
   onScroll();
   window.addEventListener('scroll', onScroll, { passive: true });
 
-  document.querySelector<HTMLButtonElement>('[data-theme-toggle]')?.addEventListener('click', () => {
+  const themeBtn = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
+  const syncThemeButton = () => {
+    if (!themeBtn) return;
+    const isDark = document.documentElement.dataset.theme === 'dark';
+    themeBtn.setAttribute('aria-pressed', String(isDark));
+    themeBtn.setAttribute('aria-label', isDark ? 'Switch to light theme' : 'Switch to dark theme');
+  };
+  syncThemeButton();
+
+  themeBtn?.addEventListener('click', () => {
     const root = document.documentElement;
     const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
     root.dataset.theme = next;
+    syncThemeButton();
     try {
       localStorage.setItem('theme', next);
     } catch {
       /* storage blocked: theme still applies for this visit */
+    }
+  });
+
+  const menuBtn = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
+  const mobileNav = document.querySelector<HTMLElement>('#mobile-nav');
+  const setMenuOpen = (open: boolean) => {
+    if (!menuBtn || !mobileNav) return;
+    menuBtn.setAttribute('aria-expanded', String(open));
+    menuBtn.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
+    mobileNav.hidden = !open;
+    mobileNav.classList.toggle('is-open', open);
+    header?.classList.toggle('is-menu-open', open);
+  };
+
+  menuBtn?.addEventListener('click', () => {
+    const isOpen = menuBtn.getAttribute('aria-expanded') === 'true';
+    setMenuOpen(!isOpen);
+  });
+
+  mobileNav?.querySelectorAll('[data-mobile-link]').forEach((link) => {
+    link.addEventListener('click', () => setMenuOpen(false));
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && menuBtn?.getAttribute('aria-expanded') === 'true') {
+      setMenuOpen(false);
+      menuBtn.focus();
     }
   });
 </script>

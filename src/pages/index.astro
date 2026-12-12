@@ -1,12 +1,13 @@
 ---
 /**
  * Home page. Layout follows Ryan Fitzgerald's devportfolio (MIT):
- * Hero → About → Projects → Experience, each with a heading column on the left.
+ * Hero → About → Projects → Experience → Contact, each with a heading column on the left.
  * Headings use Doto, a dot-matrix font in the spirit of the Nothing phone UI.
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/Icon.astro';
-import { profile, socialLinks, hero, about, now, caseStudies, experience } from '../data/site';
+import ProjectVisual from '../components/ProjectVisual.astro';
+import { profile, socialLinks, hero, about, now, caseStudies, experience, contact } from '../data/site';
 
 const linkedin = socialLinks.find((link) => link.label === 'LinkedIn');
 const github = socialLinks.find((link) => link.label === 'GitHub');
@@ -17,25 +18,46 @@ const github = socialLinks.find((link) => link.label === 'GitHub');
   <section class="hero" aria-labelledby="hero-title">
     <div class="hero-dots" aria-hidden="true"></div>
     <div class="shell hero-inner">
-      <span class="status-pill fade-in"><span class="status-dot" aria-hidden="true"></span>{hero.eyebrow}</span>
+      <div class="hero-meta-row fade-in">
+        <span class="status-pill"><span class="status-dot" aria-hidden="true"></span>{hero.eyebrow}</span>
+        {profile.location && <span class="hero-location mono">{profile.location}</span>}
+      </div>
       <p class="hero-greeting dot fade-in delay-1">{hero.greeting}</p>
-      <h1 id="hero-title" class="dot fade-in delay-2">{hero.intro} <span>{profile.firstName}</span></h1>
+      <h1 id="hero-title" class="dot fade-in delay-2">{hero.intro} <span>{profile.name}</span></h1>
       <p class="hero-title fade-in delay-3">{hero.title}</p>
       <p class="hero-bio fade-in delay-3">{profile.bio}</p>
+
+      <div class="hero-actions fade-in delay-4">
+        <a class="btn btn-primary" href="#projects">
+          View projects <Icon name="arrow-right" size={17} />
+        </a>
+        <a class="btn btn-ghost" href="#contact">Get in touch</a>
+        {profile.resume && (
+          <a class="hero-resume" href={profile.resume} target="_blank" rel="noopener noreferrer">
+            Résumé <Icon name="download" size={16} />
+          </a>
+        )}
+      </div>
     </div>
 
     <div class="shell hero-social fade-in delay-4">
       {profile.email && (
-        <a href={`mailto:${profile.email}`} aria-label="Email"><Icon name="mail" size={28} /></a>
+        <a class="hero-social-link" href={`mailto:${profile.email}`} aria-label={`Email ${profile.email}`}>
+          <Icon name="mail" size={20} />
+          <span>Email</span>
+        </a>
       )}
       {linkedin && (
-        <a href={linkedin.href} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><Icon name="linkedin" size={28} /></a>
+        <a class="hero-social-link" href={linkedin.href} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (opens in new tab)">
+          <Icon name="linkedin" size={20} />
+          <span>LinkedIn</span>
+        </a>
       )}
       {github && (
-        <a href={github.href} target="_blank" rel="noopener noreferrer" aria-label="GitHub"><Icon name="github" size={28} /></a>
-      )}
-      {profile.resume && (
-        <a class="hero-resume" href={profile.resume} target="_blank" rel="noopener noreferrer">Résumé <Icon name="download" size={16} /></a>
+        <a class="hero-social-link" href={github.href} target="_blank" rel="noopener noreferrer" aria-label="GitHub (opens in new tab)">
+          <Icon name="github" size={20} />
+          <span>GitHub</span>
+        </a>
       )}
       <a class="hero-scroll" href="#about" aria-label="Scroll to About">
         <span class="mono">scroll</span>
@@ -77,21 +99,48 @@ const github = socialLinks.find((link) => link.label === 'GitHub');
       </div>
       <div class="section-body project-list">
         {caseStudies.map((project) => (
-          <a class:list={['project-card', `accent-${project.accent}`]} href={`/work/${project.slug}`} data-reveal>
-            <span class="project-arrow" aria-hidden="true"><Icon name="arrow-up-right" size={20} /></span>
-            <span class="project-meta mono">
-              <span class="project-index">{project.index}</span>
-              <span>{project.kind}</span>
-              <span class:list={['status', { 'is-wip': project.status === 'In development' }]}>{project.status}</span>
-            </span>
-            <h3 class="dot">{project.name}</h3>
-            <p class="project-tagline">{project.tagline}</p>
-            <p class="project-summary">{project.summary}</p>
-            <span class="project-tags">
-              {project.stack.slice(0, 6).map((item) => <span class="tag">{item}</span>)}
-            </span>
-            <span class="project-more">Read the case study</span>
-          </a>
+          <article class:list={['project-card', `accent-${project.accent}`]} data-reveal>
+            <div class="project-visual">
+              <ProjectVisual type={project.visual} />
+            </div>
+
+            <div class="project-content">
+              <div class="project-meta mono">
+                <span class="project-index">{project.index}</span>
+                <span>{project.kind}</span>
+                <span class:list={['status', { 'is-wip': project.status === 'In development' }]}>{project.status}</span>
+              </div>
+              <h3 class="dot">{project.name}</h3>
+              <p class="project-tagline">{project.tagline}</p>
+              <p class="project-summary">{project.summary}</p>
+              <p class="project-role">
+                <span class="label">Role</span>
+                <span>{project.role}</span>
+              </p>
+              <div class="project-tags">
+                {project.stack.slice(0, 6).map((item) => <span class="tag">{item}</span>)}
+                {project.stack.length > 6 && (
+                  <span class="tag tag-more">+{project.stack.length - 6} more</span>
+                )}
+              </div>
+              <div class="project-actions">
+                <a class="project-study-link" href={`/work/${project.slug}`}>
+                  Read case study <Icon name="arrow-up-right" size={17} />
+                </a>
+                {project.link && (
+                  <a
+                    class="project-ext-link"
+                    href={project.link.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`${project.name} — ${project.link.label} (opens in new tab)`}
+                  >
+                    {project.link.label} <Icon name="arrow-up-right" size={14} />
+                  </a>
+                )}
+              </div>
+            </div>
+          </article>
         ))}
       </div>
     </div>
@@ -116,7 +165,10 @@ const github = socialLinks.find((link) => link.label === 'GitHub');
             {experience.roles.map((role) => (
               <li class:list={['role', { 'is-current': role.current }]}>
                 <span class="role-dot" aria-hidden="true"></span>
-                <strong>{role.title}</strong>
+                <div class="role-main">
+                  <strong>{role.title}</strong>
+                  {role.note && <span class="role-note">{role.note}</span>}
+                </div>
                 <span class="mono">{role.dates}</span>
               </li>
             ))}
@@ -129,4 +181,75 @@ const github = socialLinks.find((link) => link.label === 'GitHub');
       </div>
     </div>
   </section>
+
+  <!-- Contact -->
+  <section class="section shell" id="contact" aria-labelledby="contact-title">
+    <div class="section-grid">
+      <div class="section-head" data-reveal>
+        <h2 id="contact-title" class="dot">{contact.kicker}</h2>
+        <span class="accent-bar" aria-hidden="true"></span>
+      </div>
+      <div class="section-body" data-reveal>
+        <div class="contact-card">
+          <p class="contact-heading">
+            {contact.title} <span>{contact.accent}</span>
+          </p>
+          <p class="contact-body">{profile.email ? contact.body : contact.bodyNoEmail}</p>
+          <div class="contact-actions">
+            {profile.email && (
+              <>
+                <a class="btn btn-primary" href={`mailto:${profile.email}`}>
+                  <Icon name="mail" size={17} /> {profile.email}
+                </a>
+                <button class="btn btn-ghost" type="button" data-copy-email={profile.email}>
+                  <Icon name="copy" size={16} /> Copy email
+                </button>
+              </>
+            )}
+            {linkedin && (
+              <a
+                class:list={['btn', profile.email ? 'btn-ghost' : 'btn-primary']}
+                href={linkedin.href}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <Icon name="linkedin" size={17} /> LinkedIn <Icon name="arrow-up-right" size={15} />
+              </a>
+            )}
+            {github && (
+              <a
+                class:list={['btn', profile.email || linkedin ? 'btn-ghost' : 'btn-primary']}
+                href={github.href}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <Icon name="github" size={17} /> GitHub <Icon name="arrow-up-right" size={15} />
+              </a>
+            )}
+            {profile.resume && (
+              <a class="btn btn-ghost" href={profile.resume} target="_blank" rel="noopener noreferrer">
+                <Icon name="download" size={16} /> Résumé
+              </a>
+            )}
+          </div>
+          {profile.email && <span class="contact-feedback mono" data-copy-feedback aria-live="polite"></span>}
+        </div>
+      </div>
+    </div>
+  </section>
 </BaseLayout>
+
+<script>
+  const copyBtn = document.querySelector<HTMLButtonElement>('[data-copy-email]');
+  const feedback = document.querySelector<HTMLElement>('[data-copy-feedback]');
+  copyBtn?.addEventListener('click', async () => {
+    const email = copyBtn.dataset.copyEmail;
+    if (!email) return;
+    try {
+      await navigator.clipboard.writeText(email);
+      if (feedback) feedback.textContent = 'Email copied to clipboard.';
+    } catch {
+      if (feedback) feedback.textContent = `Copy failed — email: ${email}`;
+    }
+  });
+</script>

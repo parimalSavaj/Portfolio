@@ -25,7 +25,7 @@ const sectionNo = () => String(++n).padStart(2, '0');
 <BaseLayout title={`${project.name} · Case study · Parimal Savaj`} description={`${project.tagline} ${project.summary}`}>
   <div class:list={['shell', `accent-${project.accent}`]}>
     <section class="cs-hero" aria-labelledby="cs-title">
-      <a class="back-link" href="/#work"><Icon name="arrow-left" size={16} /> All work</a>
+      <a class="back-link" href="/#projects"><Icon name="arrow-left" size={16} /> All projects</a>
       <span class="kicker">Case study {project.index} · {project.kind}</span>
       <h1 id="cs-title">{project.name}<em>{project.tagline}</em></h1>
       <p class="cs-lead">{project.summary}</p>

@@ -362,11 +362,22 @@ export const about = {
     'I am an AI Product Engineer at Avesta Technology, with 2+ years of experience including my internship. I was the first backend developer on MetricSense and built most of its backend: APIs, in-house auth, integrations, background pipelines on AWS, and analytics on ClickHouse.',
     'Now I work on the AI side of the products: LLM analysis with schema-checked output, a model and prompt evaluation feature, an MCP server for Claude Code, and context and memory management for AI workflows. Outside work, I am learning RAG by building Ekam from scratch.',
   ],
+  // Matches the "Technical Skills" section of the résumé: same groups, order and names.
   skillGroups: [
-    { label: 'Backend', items: ['Node.js', 'TypeScript', 'Express', 'REST APIs', 'JWT & OAuth', 'Jest'] },
-    { label: 'Data', items: ['PostgreSQL', 'ClickHouse', 'Redis', 'Raw SQL'] },
-    { label: 'Cloud', items: ['AWS Lambda', 'SQS', 'Step Functions', 'EventBridge', 'S3', 'EC2', 'Docker'] },
-    { label: 'AI', items: ['Vercel AI SDK', 'OpenAI', 'Anthropic', 'OpenRouter', 'MCP'] },
+    {
+      label: 'Languages & Backend',
+      items: ['TypeScript', 'JavaScript', 'SQL', 'Node.js', 'Express.js', 'REST APIs', 'JWT', 'OAuth 2.0', 'RBAC'],
+    },
+    {
+      label: 'AI & LLM',
+      items: ['Vercel AI SDK', 'OpenAI', 'Anthropic', 'OpenRouter', 'Structured Output', 'LLM Evaluation', 'Context & Memory Management', 'MCP'],
+    },
+    { label: 'Databases', items: ['PostgreSQL', 'ClickHouse', 'Redis'] },
+    {
+      label: 'Cloud & Infrastructure',
+      items: ['AWS Lambda', 'SQS', 'Step Functions', 'EC2', 'S3', 'EventBridge', 'Docker'],
+    },
+    { label: 'Tools & Testing', items: ['Git', 'Jest (Unit and E2E)'] },
   ],
 };
 
